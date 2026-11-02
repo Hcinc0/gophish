@@ -87,6 +87,37 @@
         </div>
         <div role="tabpanel" class="tab-pane" id="uiSettings">
             <br />
+            <div class="ui-preferences-card">
+                <div class="ui-preferences-heading">
+                    <span class="ui-preferences-icon"><i class="fa fa-paint-brush"></i></span>
+                    <div>
+                        <h3 data-i18n="appearance">Appearance</h3>
+                        <p data-i18n="appearance_description">Personalize the language and color theme of your dashboard.</p>
+                    </div>
+                </div>
+                <div class="ui-preferences-grid">
+                    <div class="ui-preference-field">
+                        <label for="ui-language" data-i18n="interface_language">Interface language</label>
+                        <select id="ui-language" class="form-control" data-ui-language>
+                            <option value="en">English</option>
+                            <option value="fa">فارسی</option>
+                        </select>
+                    </div>
+                    <div class="ui-preference-field">
+                        <label for="ui-theme" data-i18n="color_theme">Color theme</label>
+                        <select id="ui-theme" class="form-control" data-ui-theme>
+                            <option value="light" data-i18n="light_theme">Light</option>
+                            <option value="dark" data-i18n="dark_theme">Dark</option>
+                            <option value="system" data-i18n="system_theme">System default</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="ui-preferences-note">
+                    <i class="fa fa-check-circle"></i>
+                    <span data-i18n="preferences_saved_automatically">Your preferences are saved automatically on this device.</span>
+                </div>
+            </div>
+            <br />
             <div class="checkbox checkbox-primary">
                 <input id="use_map" type="checkbox">
                 <label for="use_map">Show campaign results map</label>

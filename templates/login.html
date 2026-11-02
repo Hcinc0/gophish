@@ -1,6 +1,6 @@
 {{ define "base" }}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="utf-8">
@@ -13,6 +13,7 @@
     <title>Gophish - {{ .Title }}</title>
 
     <link href="/css/dist/gophish.css" rel="stylesheet">
+    <link href="/css/modern-ui.css" rel="stylesheet">
     <link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,300,600,700' rel='stylesheet' type='text/css'>
 </head>
 
@@ -31,6 +32,10 @@
             </div>
             <div class="navbar-collapse collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <li class="ui-quick-controls">
+                        <button type="button" class="ui-icon-button" data-ui-language-toggle aria-label="Change language" title="Change language"><span class="ui-language-label">FA</span></button>
+                        <button type="button" class="ui-icon-button" data-ui-theme-toggle aria-label="Change theme" title="Change theme"><i class="fa fa-moon-o"></i></button>
+                    </li>
                     <li>
                         <a id="login-button" href="/login">
                             <button type="button" class="btn btn-primary">Login</button>
@@ -53,6 +58,7 @@
     </div>
     <!-- Placed at the end of the document so the pages load faster -->
     <script src="/js/dist/vendor.min.js"></script>
+    <script src="/js/ui-preferences.js"></script>
 </body>
 
 </html>

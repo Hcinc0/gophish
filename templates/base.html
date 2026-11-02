@@ -1,6 +1,6 @@
 {{ define "base" }}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="utf-8">
@@ -13,6 +13,7 @@
     <title>{{ .Title }} - Gophish</title>
 
     <link href="/css/dist/gophish.css" rel="stylesheet" type="text/css">
+    <link href="/css/modern-ui.css" rel="stylesheet" type="text/css">
     <link href='https://fonts.googleapis.com/css?family=Roboto:700,500' rel='stylesheet' type='text/css'>
     <link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,300,600,700' rel='stylesheet' type='text/css'>
     <script>
@@ -43,6 +44,14 @@
             </div>
             <div class="navbar-collapse collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    <li class="ui-quick-controls">
+                        <button type="button" class="ui-icon-button" data-ui-language-toggle aria-label="Change language" title="Change language">
+                            <span class="ui-language-label">FA</span>
+                        </button>
+                        <button type="button" class="ui-icon-button" data-ui-theme-toggle aria-label="Change theme" title="Change theme">
+                            <i class="fa fa-moon-o"></i>
+                        </button>
+                    </li>
                     <li>
                         {{if .User}}
                         <div class="btn-group" id="navbar-dropdown">
@@ -66,6 +75,7 @@
     <!-- Placed at the end of the document so the pages load faster -->
     <script src="/js/dist/vendor.min.js"></script>
     <script src="/js/dist/app/gophish.min.js"></script>
+    <script src="/js/ui-preferences.js"></script>
     {{template "scripts" .}}
 </body>
 
