@@ -36,6 +36,31 @@ npm run stop:service
 `start:service` enables automatic startup after a reboot. `stop:service` stops
 the process and disables automatic startup.
 
+## Reset a user password
+
+On Debian or Ubuntu, install the password hashing dependency once:
+
+```bash
+apt update && apt install -y python3-bcrypt
+```
+
+The recommended command prompts for the password without recording it in shell
+history:
+
+```bash
+npm run set-password -- admin
+```
+
+An explicit password can also be passed, but it may remain in shell history and
+the process list:
+
+```bash
+npm run set-password -- admin 'A-Strong-New-Password'
+```
+
+The command creates a timestamped `gophish.db.backup-*` file before modifying
+the account. It also clears the account lock and the forced-password-change flag.
+
 ## Windows
 
 Double-click `gophish.exe`, run it from PowerShell, or use the same npm command:

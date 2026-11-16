@@ -18,6 +18,7 @@
     "start:service": "node scripts/service.js start",
     "stop:service": "node scripts/service.js stop",
     "status:service": "node scripts/service.js status",
+    "set-password": "python3 scripts/set_password.py",
     "build:assets": "gulp build"
   },
   "engines": {
