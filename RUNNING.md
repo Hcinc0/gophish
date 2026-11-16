@@ -19,6 +19,22 @@ npm start
 ```
 
 The launcher automatically applies executable permissions to the Linux binary.
+Press `Ctrl+C` to stop it in the same terminal, or run `npm stop` from another
+terminal.
+
+## Persistent Linux service
+
+The service commands install and manage a hardened systemd unit. Run them as
+root from `/opt/gophish`:
+
+```bash
+npm run start:service
+npm run status:service
+npm run stop:service
+```
+
+`start:service` enables automatic startup after a reboot. `stop:service` stops
+the process and disables automatic startup.
 
 ## Windows
 
@@ -45,8 +61,11 @@ npm start -- --config ./config.json
 
 ## Admin access
 
-Keep the administration server bound to `127.0.0.1:3333`. On a remote Linux
-server, access it through an SSH tunnel instead of exposing it publicly:
+The included `config.json` binds the administration server to
+`0.0.0.0:3333`, making it reachable through the server's network addresses.
+Protect port 3333 with a firewall or VPN, use a strong administrator password,
+and replace the self-signed certificate before using it across an untrusted
+network.
 
 ```bash
 ssh -L 4333:127.0.0.1:3333 USER@SERVER

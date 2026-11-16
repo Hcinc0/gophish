@@ -14,6 +14,10 @@
   "homepage": "https://getgophish.com",
   "scripts": {
     "start": "node scripts/start.js",
+    "stop": "node scripts/stop.js",
+    "start:service": "node scripts/service.js start",
+    "stop:service": "node scripts/service.js stop",
+    "status:service": "node scripts/service.js status",
     "build:assets": "gulp build"
   },
   "engines": {

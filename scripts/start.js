@@ -55,11 +55,30 @@ const child = spawn(executable, forwardedArguments, {
     windowsHide: false,
 });
 
+const isManagedService = process.env.GOPHISH_MANAGED_SERVICE === "1";
+const pidFile = path.join(projectRoot, ".gophish.pid");
+
+if (!isManagedService && child.pid) {
+    fs.writeFileSync(pidFile, String(child.pid), { encoding: "utf8", mode: 0o600 });
+    console.log(`[gophish] Process ID: ${child.pid}`);
+}
+
+function removePidFile() {
+    if (!isManagedService && fs.existsSync(pidFile)) {
+        const storedPid = fs.readFileSync(pidFile, "utf8").trim();
+        if (storedPid === String(child.pid)) {
+            fs.unlinkSync(pidFile);
+        }
+    }
+}
+
 child.on("error", (error) => {
+    removePidFile();
     fail(`Could not start ${executableName}: ${error.message}`);
 });
 
 child.on("exit", (code, signal) => {
+    removePidFile();
     if (signal) {
         console.log(`[gophish] Stopped by ${signal}`);
         process.exit(0);
