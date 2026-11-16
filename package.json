@@ -1,6 +1,7 @@
 {
   "name": "gophish",
-  "version": "0.4.0-dev",
+  "version": "0.12.1-custom.1",
+  "description": "Cross-platform Gophish deployment with Linux and Windows launchers",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gophish/gophish.git"
@@ -11,6 +12,13 @@
     "url": "https://github.com/gophish/gophish/issues"
   },
   "homepage": "https://getgophish.com",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "build:assets": "gulp build"
+  },
+  "engines": {
+    "node": ">=14"
+  },
   "devDependencies": {
     "@babel/core": "^7.4.5",
     "@babel/preset-env": "^7.4.5",
