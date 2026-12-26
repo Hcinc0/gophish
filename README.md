@@ -9,6 +9,58 @@ Gophish: Open-Source Phishing Toolkit
 
 [Gophish](https://getgophish.com) is an open-source phishing toolkit designed for businesses and penetration testers. It provides the ability to quickly and easily setup and execute phishing engagements and security awareness training.
 
+### ITPCO.CO Debian package
+
+The ITPCO.CO package provides the local Gophish admin panel on Debian and
+Ubuntu systems with an amd64 processor and systemd. The download is always
+named `gophish-itpco.deb`. APT tracks the release version inside the package.
+
+Install from the folder containing the package.
+
+```sh
+sudo apt install ./gophish-itpco.deb
+```
+
+Use the same command to upgrade an existing installation. If you have the
+`Install-Gophish.sh` companion installer, keep it beside the package and
+run `bash ./Install-Gophish.sh` for the terminal installation menu.
+
+The package starts `gophish-itpco.service` on first install and enables it at
+boot. Upgrades keep the existing configuration and database.
+
+#### Terminal settings
+
+Run `gophish` to open **Gophish Settings**. The menu displays **Built by
+ITPCO.CO**.
+
+- `1` **Set admin username** changes the login name of an existing administrator.
+- `2` **Set admin password** prompts for the new password twice with terminal
+  echo disabled.
+- `3` **Uninstall Gophish** asks for confirmation before removing the package.
+  The database and configuration are kept for a future reinstall.
+- `0` **Exit** closes the menu.
+
+You can change the admin username or password whenever needed, including before
+your first web sign-in or if you forget your credentials. These changes require
+local administrator privileges through `sudo` or a root terminal. The
+password reset works without the previous password. If the service is running,
+the menu pauses it briefly to apply the change and starts it again afterward.
+
+On a fresh installation, let the service start once to create the administrator
+account. Then use the terminal menu to set your credentials and open the
+[local admin panel](https://127.0.0.1:3333). The panel uses a self-signed HTTPS
+certificate.
+
+#### Manage the service
+
+```sh
+systemctl status gophish-itpco
+systemctl is-enabled gophish-itpco
+sudo systemctl start gophish-itpco
+sudo systemctl stop gophish-itpco
+sudo systemctl restart gophish-itpco
+```
+
 ### Install
 
 Installation of Gophish is dead-simple - just download and extract the zip containing the [release for your system](https://github.com/gophish/gophish/releases/), and run the binary. Gophish has binary releases for Windows, Mac, and Linux platforms.
