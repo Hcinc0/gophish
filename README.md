@@ -12,8 +12,9 @@ Gophish: Open-Source Phishing Toolkit
 ### ITPCO.CO Debian package
 
 The ITPCO.CO package provides the local Gophish admin panel on Debian and
-Ubuntu systems with an amd64 processor and systemd. The download is always
-named `gophish-itpco.deb`. APT tracks the release version inside the package.
+Ubuntu systems with an amd64 processor and systemd. Download
+[`gophish-itpco.deb`](./gophish-itpco.deb) from this repository. APT tracks
+the release version inside the package.
 
 Install from the folder containing the package.
 
@@ -26,7 +27,8 @@ Use the same command to upgrade an existing installation. If you have the
 run `bash ./Install-Gophish.sh` for the terminal installation menu.
 
 The package starts `gophish-itpco.service` on first install and enables it at
-boot. Upgrades keep the existing configuration and database.
+boot. Upgrades keep the existing configuration and database. To check the
+installed version, run `dpkg-query -W gophish-itpco`.
 
 #### Terminal settings
 
@@ -43,13 +45,18 @@ ITPCO.CO**.
 You can change the admin username or password whenever needed, including before
 your first web sign-in or if you forget your credentials. These changes require
 local administrator privileges through `sudo` or a root terminal. The
-password reset works without the previous password. If the service is running,
-the menu pauses it briefly to apply the change and starts it again afterward.
+password reset works without the previous password. The menu pauses a running
+service for the duration of the change and starts it again afterward.
 
-On a fresh installation, let the service start once to create the administrator
-account. Then use the terminal menu to set your credentials and open the
-[local admin panel](https://127.0.0.1:3333). The panel uses a self-signed HTTPS
-certificate.
+On a fresh installation, follow these steps.
+
+1. Run `systemctl status gophish-itpco` to check that the service is running.
+   The service creates the administrator account during its first startup.
+2. Run `gophish` and use **Set admin username** and **Set admin password** to
+   choose your credentials. You can also find the generated initial credentials
+   by running `sudo journalctl -u gophish-itpco --no-pager`.
+3. Open the [local admin panel](https://127.0.0.1:3333) and sign in. The panel
+   uses a self-signed HTTPS certificate.
 
 #### Manage the service
 
@@ -60,6 +67,13 @@ sudo systemctl start gophish-itpco
 sudo systemctl stop gophish-itpco
 sudo systemctl restart gophish-itpco
 ```
+
+#### Uninstall and reinstall
+
+Use **Uninstall Gophish** in the terminal menu or run
+`sudo apt remove gophish-itpco`. A standard removal stops the service and
+keeps `/etc/gophish-itpco/config.json` and the SQLite database at
+`/var/lib/gophish-itpco/gophish.db` for a future reinstall.
 
 ### Install
 
