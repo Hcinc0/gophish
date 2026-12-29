@@ -11,7 +11,7 @@ Gophish: Open-Source Phishing Toolkit
 
 ### ITPCO.CO Debian package
 
-The ITPCO.CO package provides the local Gophish admin panel on Debian and
+The ITPCO.CO package provides the Gophish admin panel on Debian and
 Ubuntu systems with an amd64 processor and systemd. Download
 [`gophish-itpco.deb`](./gophish-itpco.deb) from this repository. APT tracks
 the release version inside the package.
@@ -40,6 +40,8 @@ ITPCO.CO**.
   echo disabled.
 - `3` **Uninstall Gophish** asks for confirmation before removing the package.
   The database and configuration are kept for a future reinstall.
+- `4` **Set admin web port** changes the HTTPS port. The menu rejects a port
+  already in use before restarting the service.
 - `0` **Exit** closes the menu.
 
 You can change the admin username or password whenever needed, including before
@@ -55,8 +57,26 @@ On a fresh installation, follow these steps.
 2. Run `gophish` and use **Set admin username** and **Set admin password** to
    choose your credentials. You can also find the generated initial credentials
    by running `sudo journalctl -u gophish-itpco --no-pager`.
-3. Open the [local admin panel](https://127.0.0.1:3333) and sign in. The panel
-   uses a self-signed HTTPS certificate.
+3. Open `https://SERVER-IP:3333` from your browser and sign in. Replace
+   `SERVER-IP` with the server's IP address on your network. Run
+   `ip -br -4 address` on the server to find it. The panel uses a self-signed
+   HTTPS certificate.
+
+#### Network access and port changes
+
+The admin panel binds to `0.0.0.0:3333` by default, so the same package works
+with the IPv4 addresses of the machine where it is installed. Restrict access
+to the admin port to your trusted network using the server firewall.
+
+To use a different port, run `gophish`, choose `4`, and enter a free port.
+The menu restarts a running service and restores the previous port if the
+service cannot listen on the new one. Use the new port in the browser URL.
+
+If you keep a customized configuration during an upgrade, its existing
+listen address is preserved. To enable access over the network, set
+`admin_server.listen_url` in `/etc/gophish-itpco/config.json` to
+`0.0.0.0:3333` or to the same address with your chosen port, then restart
+`gophish-itpco`.
 
 #### Manage the service
 
